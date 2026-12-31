@@ -30,9 +30,11 @@
       </button>
 
       <nav class="main-nav" aria-label="Primary navigation">
-        <button class="nav-link active" type="button" data-nav="home">Home</button>
-        <button class="nav-link" type="button" data-nav="activities">Activities</button>
-        <button class="nav-link" type="button" data-nav="progress">Progress</button>
+        <button class="nav-link active" type="button" data-nav="home">🏠 Home</button>
+        <button class="nav-link" type="button" data-nav="learn">📖 Learn</button>
+        <button class="nav-link" type="button" data-nav="practice">✏️ Practice</button>
+        <button class="nav-link" type="button" data-nav="quiz">🧠 Quiz</button>
+        <button class="nav-link" type="button" data-nav="progress">📊 Progress</button>
       </nav>
 
       <div class="topbar-actions">
@@ -293,6 +295,22 @@
         <div id="category-grid" class="category-grid">
           <!-- Populated by app.js -->
         </div>
+      </section>
+    </main>
+
+    <!-- LEARN SCREEN -->
+    <main id="screen-learn" class="screen">
+      <section class="hero-card learn-hero">
+        <div class="hero-badge">Word &amp; Letter Explorer</div>
+        <h1>Learn New <span class="highlight">Words</span></h1>
+        <p class="hero-copy">
+          Tap any word card to hear how it sounds, read the clue, and get ready for Practice and Quiz!
+        </p>
+        <div id="learn-filter-bar" class="learn-filters"></div>
+      </section>
+
+      <section id="learn-grid" class="learn-grid" aria-label="Word flashcards">
+        <!-- Populated by app.js -->
       </section>
     </main>
 

@@ -1349,6 +1349,71 @@ html, body {
   gap: 10px;
 }
 
+/* Learn Dashboard Screen */
+.learn-hero {
+  margin-bottom: 20px;
+}
+
+.learn-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.learn-filter-btn {
+  border: 2px solid #dbe5f4;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.86rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.learn-filter-btn.active {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--sky-dark);
+}
+
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.learn-card {
+  background: var(--surface);
+  border: 2px solid #eaf0fa;
+  border-radius: var(--radius-lg);
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  font-family: inherit;
+  color: var(--text);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.learn-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--mint);
+}
+
+.learn-emoji { font-size: 2.5rem; }
+.learn-word { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.08em; color: var(--sky-dark); }
+.learn-hint { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); line-height: 1.35; }
+.learn-speak { font-size: 0.75rem; font-weight: 800; color: var(--mint-dark); margin-top: 2px; }
+
 .app-footer {
   margin-top: auto;
   padding-top: 24px;

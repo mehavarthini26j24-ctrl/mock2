@@ -723,6 +723,51 @@
   $("close-modal-btn").addEventListener("click", closeModal);
   $("done-modal-btn").addEventListener("click", closeModal);
 
+  // Learn Screen
+  let learnCategory = "all";
+
+  function renderLearnFilters() {
+    const bar = $("learn-filter-bar");
+    if (!bar) return;
+    bar.innerHTML = "";
+    for (const cat of CATEGORIES) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `learn-filter-btn${learnCategory === cat.id ? " active" : ""}`;
+      btn.textContent = `${cat.emoji} ${cat.name}`;
+      btn.addEventListener("click", () => {
+        sfx.tap();
+        learnCategory = cat.id;
+        renderLearnFilters();
+        renderLearnGrid();
+      });
+      bar.appendChild(btn);
+    }
+  }
+
+  function renderLearnGrid() {
+    const grid = $("learn-grid");
+    if (!grid) return;
+    const list = learnCategory === "all" ? WORDS : WORDS.filter((w) => w.category === learnCategory);
+    grid.innerHTML = "";
+    for (const item of list) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "learn-card";
+      card.innerHTML = `
+        <span class="learn-emoji" aria-hidden="true">${item.emoji}</span>
+        <span class="learn-word">${item.word}</span>
+        <span class="learn-hint">${item.hint}</span>
+        <span class="learn-speak">🔈 Tap to hear</span>
+      `;
+      card.addEventListener("click", () => {
+        sfx.tap();
+        speakWord(item.word);
+      });
+      grid.appendChild(card);
+    }
+  }
+
   // Navigation bar
   document.querySelectorAll("[data-nav]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -731,9 +776,20 @@
       document.querySelectorAll("[data-nav]").forEach((b) => b.classList.toggle("active", b === btn));
       if (target === "home") {
         showScreen("home");
-      } else if (target === "activities") {
-        showScreen("home");
-        $("featured-activities")?.scrollIntoView({ behavior: "smooth" });
+      } else if (target === "learn") {
+        renderLearnFilters();
+        renderLearnGrid();
+        showScreen("learn");
+      } else if (target === "practice") {
+        state.difficulty = "easy";
+        state.roundCount = 5;
+        state.category = "all";
+        startRound();
+      } else if (target === "quiz") {
+        state.difficulty = "medium";
+        state.roundCount = 8;
+        state.category = "all";
+        startRound();
       } else if (target === "progress") {
         openModal();
       }
