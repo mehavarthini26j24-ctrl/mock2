@@ -47,14 +47,21 @@
     <!-- HOME SCREEN -->
     <main id="screen-home" class="screen active">
       <section class="hero-card">
-        <div class="hero-badge">Fun Spelling Practice</div>
-        <h1>Find the <span class="highlight">Missing Letters</span>!</h1>
+        <div class="hero-badge">Missing Letters Game</div>
+        <h1>Welcome to <span class="highlight">letterly</span></h1>
         <p class="hero-copy">
-          Look at the picture, listen to the word, and tap or type the letters to complete it.
-          Earn stars, keep your streak going, and collect playful stickers!
+          A fun, colourful way to practise spelling. Pick a level, choose a topic, and find the missing letters!
         </p>
 
-        <div class="setup-grid">
+        <div class="start-bar hero-start">
+          <button id="start-btn" class="btn btn-primary btn-xl" type="button">
+            Start Playing <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="categories-section">
+        <div class="setup-grid simple-setup">
           <!-- Difficulty -->
           <div class="setup-group">
             <h2 class="setup-label">1. Choose Level</h2>
@@ -99,9 +106,7 @@
             </div>
           </div>
         </div>
-      </section>
 
-      <section class="categories-section">
         <div class="section-head">
           <h2>3. Pick a Topic</h2>
           <button id="stickers-open-btn" class="link-btn" type="button">View My Stickers →</button>
@@ -111,12 +116,6 @@
           <!-- Populated by app.js -->
         </div>
       </section>
-
-      <div class="start-bar">
-        <button id="start-btn" class="btn btn-primary btn-xl" type="button">
-          Start Playing <span aria-hidden="true">→</span>
-        </button>
-      </div>
     </main>
 
     <!-- GAME SCREEN -->

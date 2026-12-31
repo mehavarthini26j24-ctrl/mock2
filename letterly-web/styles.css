@@ -388,6 +388,18 @@ html, body {
   justify-content: center;
 }
 
+.hero-start {
+  margin-top: 6px;
+}
+
+.simple-setup {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 22px;
+}
+
 /* Buttons */
 .btn {
   border: none;
