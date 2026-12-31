@@ -44,11 +44,110 @@
           <span aria-hidden="true">🔥</span>
           <span id="current-streak">0</span>
         </div>
+        <button id="student-btn" class="pill pill-student" type="button" title="Student login or register">
+          <span id="student-avatar-pill" aria-hidden="true">🎒</span>
+          <span id="student-name-pill">Log In</span>
+        </button>
         <button id="sound-btn" class="icon-btn" type="button" aria-label="Toggle sound effects" aria-pressed="true" title="Sound On">
           🔊
         </button>
       </div>
     </header>
+
+    <!-- STUDENT LOGIN & REGISTRATION SCREEN -->
+    <main id="screen-auth" class="screen">
+      <section class="auth-card">
+        <div class="auth-header">
+          <div class="brand-logo auth-logo" aria-hidden="true">L</div>
+          <h1 id="auth-title">Student Login</h1>
+          <p id="auth-subtitle" class="auth-sub">Sign in to save your stars, streaks, and stickers!</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account mode">
+          <button id="tab-login" class="auth-tab active" type="button" role="tab" aria-selected="true">Log In</button>
+          <button id="tab-register" class="auth-tab" type="button" role="tab" aria-selected="false">Register</button>
+        </div>
+
+        <div id="auth-message" class="auth-message" hidden></div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <label class="field">
+            <span>Username</span>
+            <input id="login-username" type="text" placeholder="e.g. sammy123" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+          </label>
+          <button class="btn btn-primary btn-lg auth-submit" type="submit">Log In →</button>
+          <p class="auth-switch">
+            New to Letterly?
+            <button id="go-register-btn" class="link-btn" type="button">Create a student account</button>
+          </p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form" hidden>
+          <label class="field">
+            <span>Student Name</span>
+            <input id="reg-name" type="text" placeholder="e.g. Aarav" required />
+          </label>
+          <label class="field">
+            <span>Username</span>
+            <input id="reg-username" type="text" placeholder="Pick a fun username" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>Class / Grade</span>
+            <select id="reg-grade">
+              <option value="Grade 1">Grade 1</option>
+              <option value="Grade 2">Grade 2</option>
+              <option value="Grade 3" selected>Grade 3</option>
+              <option value="Grade 4">Grade 4</option>
+              <option value="Grade 5">Grade 5</option>
+              <option value="Grade 6">Grade 6</option>
+              <option value="Grade 7">Grade 7</option>
+              <option value="Grade 8">Grade 8</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="reg-password" type="password" placeholder="At least 4 characters" autocomplete="new-password" minlength="4" required />
+          </label>
+
+          <div class="field">
+            <span>Choose Your Avatar</span>
+            <div id="avatar-picker" class="avatar-picker">
+              <button type="button" class="avatar-opt active" data-avatar="🦁">🦁</button>
+              <button type="button" class="avatar-opt" data-avatar="🐼">🐼</button>
+              <button type="button" class="avatar-opt" data-avatar="🦊">🦊</button>
+              <button type="button" class="avatar-opt" data-avatar="🐸">🐸</button>
+              <button type="button" class="avatar-opt" data-avatar="🦄">🦄</button>
+              <button type="button" class="avatar-opt" data-avatar="🚀">🚀</button>
+            </div>
+          </div>
+
+          <button class="btn btn-mint btn-lg auth-submit" type="submit">Create Account 🎉</button>
+          <p class="auth-switch">
+            Already have an account?
+            <button id="go-login-btn" class="link-btn" type="button">Log In here</button>
+          </p>
+        </form>
+
+        <!-- Signed-in Profile View -->
+        <div id="profile-panel" class="profile-panel" hidden>
+          <div id="profile-avatar" class="profile-avatar">🦁</div>
+          <h2 id="profile-name">Student</h2>
+          <p id="profile-meta" class="auth-sub">Grade 3 • @username</p>
+          <div class="profile-actions">
+            <button id="profile-home-btn" class="btn btn-primary" type="button">Go to Home →</button>
+            <button id="logout-btn" class="btn btn-soft" type="button">Log Out</button>
+          </div>
+        </div>
+
+        <button id="auth-back-btn" class="link-btn auth-back" type="button">← Back to Home</button>
+      </section>
+    </main>
 
     <!-- HOME SCREEN -->
     <main id="screen-home" class="screen active">

@@ -806,7 +806,155 @@
     }
   });
 
+  // Student Auth (localStorage)
+  const USERS_KEY = "letterly_students_v1";
+  const SESSION_KEY = "letterly_current_student_v1";
+  let selectedAvatar = "🦁";
+
+  function getStudents() {
+    try {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function getCurrentStudent() {
+    try {
+      const uname = localStorage.getItem(SESSION_KEY);
+      if (!uname) return null;
+      return getStudents()[uname] || null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function setAuthMessage(text, type = "error") {
+    const el = $("auth-message");
+    if (!text) {
+      el.hidden = true;
+      return;
+    }
+    el.hidden = false;
+    el.className = `auth-message ${type}`;
+    el.textContent = text;
+  }
+
+  function updateStudentUI() {
+    const student = getCurrentStudent();
+    if (student) {
+      $("student-avatar-pill").textContent = student.avatar || "🎒";
+      $("student-name-pill").textContent = student.name;
+    } else {
+      $("student-avatar-pill").textContent = "🎒";
+      $("student-name-pill").textContent = "Log In";
+    }
+  }
+
+  function openAuthScreen(mode = "login") {
+    sfx.tap();
+    const student = getCurrentStudent();
+    showScreen("auth");
+    setAuthMessage("");
+
+    if (student) {
+      $("login-form").hidden = true;
+      $("register-form").hidden = true;
+      $("profile-panel").hidden = false;
+      $("auth-title").textContent = "Student Profile";
+      $("auth-subtitle").textContent = "You are signed in and ready to learn!";
+      $("profile-avatar").textContent = student.avatar || "🦁";
+      $("profile-name").textContent = student.name;
+      $("profile-meta").textContent = `${student.grade} • @${student.username}`;
+      return;
+    }
+
+    $("profile-panel").hidden = true;
+    const isReg = mode === "register";
+    $("login-form").hidden = isReg;
+    $("register-form").hidden = !isReg;
+    $("tab-login").classList.toggle("active", !isReg);
+    $("tab-register").classList.toggle("active", isReg);
+    $("tab-login").setAttribute("aria-selected", String(!isReg));
+    $("tab-register").setAttribute("aria-selected", String(isReg));
+    $("auth-title").textContent = isReg ? "Student Registration" : "Student Login";
+    $("auth-subtitle").textContent = isReg
+      ? "Create your free Letterly student account!"
+      : "Sign in to save your stars, streaks, and stickers!";
+  }
+
+  $("student-btn")?.addEventListener("click", () => openAuthScreen("login"));
+  $("auth-back-btn")?.addEventListener("click", () => { sfx.tap(); showScreen("home"); });
+  $("profile-home-btn")?.addEventListener("click", () => { sfx.tap(); showScreen("home"); });
+  $("tab-login")?.addEventListener("click", () => openAuthScreen("login"));
+  $("tab-register")?.addEventListener("click", () => openAuthScreen("register"));
+  $("go-register-btn")?.addEventListener("click", () => openAuthScreen("register"));
+  $("go-login-btn")?.addEventListener("click", () => openAuthScreen("login"));
+
+  document.querySelectorAll(".avatar-opt").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sfx.tap();
+      selectedAvatar = btn.dataset.avatar;
+      document.querySelectorAll(".avatar-opt").forEach((b) => b.classList.toggle("active", b === btn));
+    });
+  });
+
+  $("register-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("reg-name").value.trim();
+    const username = $("reg-username").value.trim().toLowerCase();
+    const grade = $("reg-grade").value;
+    const password = $("reg-password").value;
+
+    if (!name || !username || password.length < 4) {
+      setAuthMessage("Please fill all fields (password min 4 characters).", "error");
+      return;
+    }
+
+    const students = getStudents();
+    if (students[username]) {
+      setAuthMessage("That username is already taken. Try another one!", "error");
+      return;
+    }
+
+    students[username] = { name, username, grade, password, avatar: selectedAvatar };
+    localStorage.setItem(USERS_KEY, JSON.stringify(students));
+    localStorage.setItem(SESSION_KEY, username);
+    sfx.win();
+    updateStudentUI();
+    $("register-form").reset();
+    showScreen("home");
+  });
+
+  $("login-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const username = $("login-username").value.trim().toLowerCase();
+    const password = $("login-password").value;
+    const students = getStudents();
+    const user = students[username];
+
+    if (!user || user.password !== password) {
+      sfx.wrong();
+      setAuthMessage("Incorrect username or password. Please try again!", "error");
+      return;
+    }
+
+    localStorage.setItem(SESSION_KEY, username);
+    sfx.win();
+    updateStudentUI();
+    $("login-form").reset();
+    showScreen("home");
+  });
+
+  $("logout-btn")?.addEventListener("click", () => {
+    sfx.remove();
+    localStorage.removeItem(SESSION_KEY);
+    updateStudentUI();
+    openAuthScreen("login");
+  });
+
   // Init
+  updateStudentUI();
   renderCategories();
   updateHeaderStats();
 })();
