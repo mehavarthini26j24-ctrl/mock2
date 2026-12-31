@@ -892,10 +892,7 @@
         state.category = "all";
         startRound();
       } else if (target === "quiz") {
-        state.difficulty = "medium";
-        state.roundCount = 8;
-        state.category = "all";
-        startRound();
+        startMcqQuiz();
       } else if (target === "progress") {
         openModal();
       }
@@ -1113,6 +1110,129 @@
     localStorage.removeItem(SESSION_KEY);
     updateStudentUI();
     openAuthScreen("login");
+  });
+
+  // Multiple-Choice Quiz (20 missing-letter questions)
+  const MCQ_BANK = [
+    { pattern: "C _ T", word: "CAT", answer: "A", emoji: "🐱", hint: "A furry pet that says meow.", options: ["A", "E", "I", "O"] },
+    { pattern: "D _ G", word: "DOG", answer: "O", emoji: "🐶", hint: "A friendly pet that barks.", options: ["A", "O", "U", "E"] },
+    { pattern: "P _ N", word: "PEN", answer: "E", emoji: "🖊️", hint: "You write with ink using this.", options: ["I", "E", "A", "U"] },
+    { pattern: "H _ T", word: "HOT", answer: "O", emoji: "🔥", hint: "Warm like summer.", options: ["O", "A", "I", "U"] },
+    { pattern: "S _ N", word: "SUN", answer: "U", emoji: "☀️", hint: "Shines brightly in the sky.", options: ["O", "E", "U", "A"] },
+    { pattern: "B _ O K", word: "BOOK", answer: "O", emoji: "📘", hint: "Full of pages to read.", options: ["A", "O", "E", "U"] },
+    { pattern: "T _ E E", word: "TREE", answer: "R", emoji: "🌳", hint: "Has branches and green leaves.", options: ["R", "L", "T", "P"] },
+    { pattern: "S T _ R", word: "STAR", answer: "A", emoji: "⭐", hint: "Twinkles at night.", options: ["E", "A", "O", "I"] },
+    { pattern: "M _ O N", word: "MOON", answer: "O", emoji: "🌙", hint: "Glows softly at night.", options: ["A", "O", "I", "E"] },
+    { pattern: "F _ S H", word: "FISH", answer: "I", emoji: "🐟", hint: "Swims in water.", options: ["E", "A", "I", "O"] },
+    { pattern: "C _ K E", word: "CAKE", answer: "A", emoji: "🎂", hint: "A sweet birthday treat.", options: ["A", "O", "U", "E"] },
+    { pattern: "M _ L K", word: "MILK", answer: "I", emoji: "🥛", hint: "A healthy white drink.", options: ["A", "I", "O", "U"] },
+    { pattern: "L _ O N", word: "LION", answer: "I", emoji: "🦁", hint: "Big cat with a golden mane.", options: ["I", "E", "A", "O"] },
+    { pattern: "B _ A R", word: "BEAR", answer: "E", emoji: "🐻", hint: "A fuzzy animal that loves honey.", options: ["E", "I", "O", "U"] },
+    { pattern: "D _ C K", word: "DUCK", answer: "U", emoji: "🦆", hint: "A water bird that says quack.", options: ["A", "E", "U", "O"] },
+    { pattern: "F R _ G", word: "FROG", answer: "O", emoji: "🐸", hint: "Green hopper near ponds.", options: ["A", "I", "O", "U"] },
+    { pattern: "R _ I N", word: "RAIN", answer: "A", emoji: "🌧️", hint: "Water drops from clouds.", options: ["A", "E", "O", "U"] },
+    { pattern: "D _ S K", word: "DESK", answer: "E", emoji: "🪑", hint: "A table for studying.", options: ["A", "E", "I", "O"] },
+    { pattern: "S H _ E", word: "SHOE", answer: "O", emoji: "👟", hint: "You wear a pair on your feet.", options: ["O", "A", "E", "U"] },
+    { pattern: "L _ M P", word: "LAMP", answer: "A", emoji: "💡", hint: "Lights up a room.", options: ["E", "I", "A", "U"] },
+  ];
+
+  const mcq = { idx: 0, score: 0, answered: false, deck: [], results: [] };
+
+  function startMcqQuiz() {
+    sfx.tap();
+    mcq.idx = 0;
+    mcq.score = 0;
+    mcq.answered = false;
+    mcq.results = [];
+    mcq.deck = shuffle(MCQ_BANK);
+    showScreen("mcq");
+    loadMcqQuestion();
+  }
+
+  function loadMcqQuestion() {
+    const q = mcq.deck[mcq.idx];
+    mcq.answered = false;
+    $("mcq-counter").textContent = `Question ${mcq.idx + 1} of ${mcq.deck.length}`;
+    $("mcq-score").textContent = `${mcq.score} correct`;
+    $("mcq-progress-fill").style.width = `${Math.round((mcq.idx / mcq.deck.length) * 100)}%`;
+    $("mcq-emoji").textContent = q.emoji;
+    $("mcq-hint").textContent = q.hint;
+    $("mcq-pattern").textContent = q.pattern;
+    $("mcq-feedback").hidden = true;
+    $("mcq-next-btn").hidden = true;
+
+    const optsWrap = $("mcq-options");
+    optsWrap.innerHTML = "";
+    shuffle(q.options).forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mcq-opt";
+      btn.textContent = opt;
+      btn.addEventListener("click", () => handleMcqAnswer(btn, opt, q));
+      optsWrap.appendChild(btn);
+    });
+  }
+
+  function handleMcqAnswer(clickedBtn, selected, q) {
+    if (mcq.answered) return;
+    mcq.answered = true;
+
+    const allBtns = Array.from($("mcq-options").querySelectorAll(".mcq-opt"));
+    allBtns.forEach((b) => (b.disabled = true));
+
+    const fb = $("mcq-feedback");
+    fb.hidden = false;
+
+    if (selected === q.answer) {
+      clickedBtn.classList.add("correct");
+      mcq.score += 1;
+      progress.solved += 1;
+      progress.stars += 1;
+      saveProgress();
+      updateHeaderStats();
+      mcq.results.push({ ...q, status: "ok" });
+      sfx.win();
+      burstConfetti(35);
+      fb.className = "feedback-banner good";
+      $("mcq-feedback-icon").textContent = "🎉";
+      $("mcq-feedback-text").textContent = `Correct! The word is ${q.word}!`;
+    } else {
+      clickedBtn.classList.add("wrong");
+      allBtns.forEach((b) => {
+        if (b.textContent === q.answer) b.classList.add("correct");
+      });
+      mcq.results.push({ ...q, status: "skip" });
+      sfx.wrong();
+      fb.className = "feedback-banner bad";
+      $("mcq-feedback-icon").textContent = "💡";
+      $("mcq-feedback-text").textContent = `Not quite! The missing letter is "${q.answer}" (${q.word}).`;
+    }
+
+    $("mcq-score").textContent = `${mcq.score} correct`;
+    $("mcq-progress-fill").style.width = `${Math.round(((mcq.idx + 1) / mcq.deck.length) * 100)}%`;
+    $("mcq-next-btn").hidden = false;
+    $("mcq-next-btn").textContent =
+      mcq.idx + 1 === mcq.deck.length ? "See Quiz Results 🏆" : "Next Question →";
+  }
+
+  $("mcq-home-btn")?.addEventListener("click", () => { sfx.tap(); showScreen("home"); });
+  $("mcq-speak-btn")?.addEventListener("click", () => {
+    const q = mcq.deck[mcq.idx];
+    if (q) speakWord(q.word);
+  });
+  $("mcq-next-btn")?.addEventListener("click", () => {
+    sfx.tap();
+    if (mcq.idx + 1 < mcq.deck.length) {
+      mcq.idx += 1;
+      loadMcqQuestion();
+    } else {
+      state.deck = mcq.deck;
+      state.score = mcq.score;
+      state.roundStars = mcq.score;
+      state.roundBestStreak = mcq.score;
+      state.results = mcq.results;
+      finishRound();
+    }
   });
 
   // Init

@@ -436,6 +436,54 @@
       </section>
     </main>
 
+    <!-- MULTIPLE-CHOICE QUIZ SCREEN (20 Questions) -->
+    <main id="screen-mcq" class="screen" aria-live="polite">
+      <div class="game-top">
+        <button id="mcq-home-btn" class="btn btn-ghost" type="button">
+          ← Home
+        </button>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="mcq-counter">Question 1 of 20</span>
+            <span id="mcq-score">0 correct</span>
+          </div>
+          <div class="progress-track">
+            <div id="mcq-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="topic-pill">🧠 20-Q Quiz</div>
+      </div>
+
+      <section class="game-card mcq-card">
+        <div class="clue-area">
+          <div id="mcq-emoji" class="emoji-frame" aria-hidden="true">🐱</div>
+          <div class="clue-content">
+            <p id="mcq-hint" class="word-hint">Choose the correct missing letter!</p>
+            <button id="mcq-speak-btn" class="btn btn-sky btn-sm" type="button">
+              <span aria-hidden="true">🔈</span> Hear Word
+            </button>
+          </div>
+        </div>
+
+        <div id="mcq-pattern" class="mcq-pattern">C _ T</div>
+
+        <div id="mcq-options" class="mcq-options" role="group" aria-label="Answer options">
+          <!-- 4 buttons populated by app.js -->
+        </div>
+
+        <div id="mcq-feedback" class="feedback-banner" hidden>
+          <span id="mcq-feedback-icon" class="feedback-icon">🎉</span>
+          <span id="mcq-feedback-text">Correct!</span>
+        </div>
+
+        <div class="game-actions">
+          <button id="mcq-next-btn" class="btn btn-primary" type="button" hidden>Next Question →</button>
+        </div>
+      </section>
+    </main>
+
     <!-- RESULTS SCREEN -->
     <main id="screen-results" class="screen">
       <section class="results-card">

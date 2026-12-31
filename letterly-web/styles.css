@@ -1006,6 +1006,63 @@ html, body {
   gap: 10px;
 }
 
+/* Multiple-Choice Quiz (20 Questions) */
+.mcq-pattern {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: var(--sky-dark);
+  margin: 10px 0 24px;
+}
+
+.mcq-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 440px;
+  margin: 0 auto 22px;
+}
+
+.mcq-opt {
+  border: 3px solid #dbe5f4;
+  background: var(--surface-soft);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  font-family: inherit;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 5px 0 #c9d6ea;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.mcq-opt:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--sky);
+  background: #eaf3ff;
+}
+
+.mcq-opt.correct {
+  background: #d8f8f3;
+  border-color: var(--mint);
+  color: var(--mint-dark);
+  box-shadow: 0 5px 0 #89e0d4;
+}
+
+.mcq-opt.wrong {
+  background: #ffe3e3;
+  border-color: var(--coral);
+  color: var(--coral-dark);
+  box-shadow: 0 5px 0 #f2b4b4;
+  animation: shake 0.35s ease;
+}
+
+@media (max-width: 460px) {
+  .mcq-options { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mcq-opt { font-size: 1.5rem; padding: 14px; }
+}
+
 /* Results Screen */
 .results-card {
   background: var(--surface);
