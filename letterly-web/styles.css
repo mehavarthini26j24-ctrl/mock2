@@ -1414,6 +1414,76 @@ html, body {
 .learn-hint { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); line-height: 1.35; }
 .learn-speak { font-size: 0.75rem; font-weight: 800; color: var(--mint-dark); margin-top: 2px; }
 
+/* Missing Letters Examples Section */
+.examples-section {
+  margin-bottom: 24px;
+}
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.example-card {
+  background: var(--surface);
+  border: 2px solid #e1ebf7;
+  border-radius: var(--radius-lg);
+  padding: 18px 14px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.ex-emoji {
+  font-size: 2.3rem;
+  margin-bottom: 6px;
+}
+
+.ex-pattern {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+.ex-blank {
+  display: inline-block;
+  min-width: 24px;
+  border-bottom: 4px dashed var(--coral);
+  color: var(--coral);
+}
+
+.ex-arrow {
+  margin: 6px 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--sky-dark);
+}
+
+.ex-answer {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--mint-dark);
+  margin-bottom: 6px;
+}
+
+.ex-hit {
+  display: inline-block;
+  background: #d8f8f3;
+  border: 2px solid var(--mint);
+  border-radius: 8px;
+  padding: 0 6px;
+  margin: 0 2px;
+}
+
+.ex-tip {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
 /* Alphabet A-Z Section */
 .alphabet-section {
   margin-bottom: 24px;
