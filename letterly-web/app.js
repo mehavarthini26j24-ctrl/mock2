@@ -711,6 +711,29 @@
   $("check-btn").addEventListener("click", checkWord);
   $("next-btn").addEventListener("click", () => { sfx.tap(); advance(); });
 
+  // Fill-in-the-blanks text input
+  function applyTextInput() {
+    const input = $("blank-text-input");
+    if (!input || state.checked) return;
+    const val = input.value.trim().toUpperCase();
+    if (!/^[A-Z]$/.test(val)) {
+      showFeedback("info", "✏️", "Please type a single letter (A–Z).");
+      return;
+    }
+    placeLetterFromKey(val);
+    input.value = "";
+    input.focus();
+  }
+
+  $("fill-apply-btn")?.addEventListener("click", applyTextInput);
+  $("blank-text-input")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if ($("blank-text-input").value.trim()) applyTextInput();
+      else checkWord();
+    }
+  });
+
   $("sound-btn").addEventListener("click", () => {
     progress.soundOn = !progress.soundOn;
     saveProgress();
