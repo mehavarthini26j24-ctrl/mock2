@@ -941,11 +941,37 @@
     startRound();
   });
 
+  // Picture-based missing-letter questions for children
+  const PICTURE_WORDS = [
+    { word: "CAT", emoji: "🐱", category: "animals", hint: "Look at the picture! What pet is this?" },
+    { word: "DOG", emoji: "🐶", category: "animals", hint: "Look at the picture! Who says woof?" },
+    { word: "SUN", emoji: "☀️", category: "nature", hint: "Look at the picture! Shines in the sky." },
+    { word: "CAR", emoji: "🚗", category: "home", hint: "Look at the picture! Drives on the road." },
+    { word: "BUS", emoji: "🚌", category: "home", hint: "Look at the picture! Takes kids to school." },
+    { word: "HAT", emoji: "🎩", category: "home", hint: "Look at the picture! Worn on your head." },
+    { word: "CUP", emoji: "☕", category: "home", hint: "Look at the picture! Holds juice or milk." },
+    { word: "FISH", emoji: "🐟", category: "animals", hint: "Look at the picture! Swims in water." },
+    { word: "STAR", emoji: "⭐", category: "nature", hint: "Look at the picture! Twinkles at night." },
+    { word: "CAKE", emoji: "🎂", category: "food", hint: "Look at the picture! Yummy birthday treat." },
+  ];
+
   // Featured Activities
   document.querySelectorAll("[data-activity]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const act = btn.dataset.activity;
-      if (act === "quick") {
+      if (act === "pictures") {
+        sfx.tap();
+        state.difficulty = "easy";
+        state.deck = shuffle(PICTURE_WORDS);
+        state.index = 0;
+        state.score = 0;
+        state.roundStreak = 0;
+        state.roundBestStreak = 0;
+        state.roundStars = 0;
+        state.results = [];
+        showScreen("game");
+        loadWord();
+      } else if (act === "quick") {
         state.category = "all";
         state.roundCount = 5;
         startRound();
