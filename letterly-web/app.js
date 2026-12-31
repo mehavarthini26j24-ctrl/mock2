@@ -723,6 +723,56 @@
   $("close-modal-btn").addEventListener("click", closeModal);
   $("done-modal-btn").addEventListener("click", closeModal);
 
+  const ALPHABET_CARDS = [
+    { letter: "A", word: "Apple", emoji: "🍎" },
+    { letter: "B", word: "Ball", emoji: "⚽" },
+    { letter: "C", word: "Cat", emoji: "🐱" },
+    { letter: "D", word: "Dog", emoji: "🐶" },
+    { letter: "E", word: "Elephant", emoji: "🐘" },
+    { letter: "F", word: "Fish", emoji: "🐟" },
+    { letter: "G", word: "Grape", emoji: "🍇" },
+    { letter: "H", word: "Hat", emoji: "🎩" },
+    { letter: "I", word: "Ice Cream", emoji: "🍦" },
+    { letter: "J", word: "Juice", emoji: "🧃" },
+    { letter: "K", word: "Kite", emoji: "🪁" },
+    { letter: "L", word: "Lion", emoji: "🦁" },
+    { letter: "M", word: "Mango", emoji: "🥭" },
+    { letter: "N", word: "Nest", emoji: "🪺" },
+    { letter: "O", word: "Orange", emoji: "🍊" },
+    { letter: "P", word: "Panda", emoji: "🐼" },
+    { letter: "Q", word: "Queen", emoji: "👑" },
+    { letter: "R", word: "Robot", emoji: "🤖" },
+    { letter: "S", word: "Star", emoji: "⭐" },
+    { letter: "T", word: "Tiger", emoji: "🐯" },
+    { letter: "U", word: "Umbrella", emoji: "☂️" },
+    { letter: "V", word: "Violin", emoji: "🎻" },
+    { letter: "W", word: "Whale", emoji: "🐳" },
+    { letter: "X", word: "Xylophone", emoji: "🎼" },
+    { letter: "Y", word: "Yoyo", emoji: "🪀" },
+    { letter: "Z", word: "Zebra", emoji: "🦓" },
+  ];
+
+  function renderAlphabetGrid() {
+    const grid = $("alphabet-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    for (const item of ALPHABET_CARDS) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "alpha-card";
+      btn.innerHTML = `
+        <span class="alpha-letter">${item.letter}${item.letter.toLowerCase()}</span>
+        <span class="alpha-emoji" aria-hidden="true">${item.emoji}</span>
+        <span class="alpha-word">${item.word}</span>
+      `;
+      btn.addEventListener("click", () => {
+        sfx.tap();
+        speakWord(`${item.letter} for ${item.word}`);
+      });
+      grid.appendChild(btn);
+    }
+  }
+
   // Learn Screen
   let learnCategory = "all";
 
@@ -777,6 +827,7 @@
       if (target === "home") {
         showScreen("home");
       } else if (target === "learn") {
+        renderAlphabetGrid();
         renderLearnFilters();
         renderLearnGrid();
         showScreen("learn");

@@ -1414,6 +1414,66 @@ html, body {
 .learn-hint { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); line-height: 1.35; }
 .learn-speak { font-size: 0.75rem; font-weight: 800; color: var(--mint-dark); margin-top: 2px; }
 
+/* Alphabet A-Z Section */
+.alphabet-section {
+  margin-bottom: 24px;
+}
+
+.section-tip {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--sky-dark);
+}
+
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+
+.alpha-card {
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 12px 6px;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.alpha-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: var(--sky);
+}
+
+.alpha-card:nth-child(5n+1) { background: #fff0f0; }
+.alpha-card:nth-child(5n+2) { background: #ecf4ff; }
+.alpha-card:nth-child(5n+3) { background: #e3faf6; }
+.alpha-card:nth-child(5n+4) { background: #fff6d6; }
+.alpha-card:nth-child(5n+5) { background: #f3ebff; }
+
+.alpha-letter {
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.alpha-emoji {
+  font-size: 1.6rem;
+}
+
+.alpha-word {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
 .app-footer {
   margin-top: auto;
   padding-top: 24px;
