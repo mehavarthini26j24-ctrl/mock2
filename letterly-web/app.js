@@ -264,6 +264,19 @@
     $("sound-btn").textContent = progress.soundOn ? "🔊" : "🔇";
     $("sound-btn").setAttribute("aria-pressed", String(progress.soundOn));
     $("sound-btn").title = progress.soundOn ? "Sound On" : "Sound Off";
+
+    // Progress overview card
+    const ovSolved = $("ov-solved");
+    if (ovSolved) {
+      ovSolved.textContent = progress.solved;
+      $("ov-stars").textContent = progress.stars;
+      $("ov-best").textContent = progress.bestStreak;
+      const dailyTarget = 5;
+      const dailyDone = Math.min(dailyTarget, progress.solved % (dailyTarget + 1));
+      const pct = Math.round((dailyDone / dailyTarget) * 100);
+      $("daily-goal-label").textContent = `${dailyDone} / ${dailyTarget} words`;
+      $("daily-goal-fill").style.width = `${pct}%`;
+    }
   }
 
   // Render categories on home
@@ -709,6 +722,54 @@
   $("stickers-open-btn").addEventListener("click", openModal);
   $("close-modal-btn").addEventListener("click", closeModal);
   $("done-modal-btn").addEventListener("click", closeModal);
+
+  // Navigation bar
+  document.querySelectorAll("[data-nav]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sfx.tap();
+      const target = btn.dataset.nav;
+      document.querySelectorAll("[data-nav]").forEach((b) => b.classList.toggle("active", b === btn));
+      if (target === "home") {
+        showScreen("home");
+      } else if (target === "activities") {
+        showScreen("home");
+        $("featured-activities")?.scrollIntoView({ behavior: "smooth" });
+      } else if (target === "progress") {
+        openModal();
+      }
+    });
+  });
+
+  // Daily Learning Challenge
+  $("daily-start-btn")?.addEventListener("click", () => {
+    state.category = "animals";
+    state.difficulty = "easy";
+    state.roundCount = 5;
+    startRound();
+  });
+
+  // Featured Activities
+  document.querySelectorAll("[data-activity]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const act = btn.dataset.activity;
+      if (act === "quick") {
+        state.category = "all";
+        state.roundCount = 5;
+        startRound();
+      } else if (act === "animals") {
+        state.category = "animals";
+        state.roundCount = 8;
+        startRound();
+      } else if (act === "medium") {
+        state.category = "all";
+        state.difficulty = "medium";
+        state.roundCount = 8;
+        startRound();
+      } else if (act === "stickers") {
+        openModal();
+      }
+    });
+  });
   $("stats-modal").addEventListener("click", (e) => {
     if (e.target === $("stats-modal")) closeModal();
   });
