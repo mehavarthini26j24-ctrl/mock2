@@ -761,7 +761,7 @@
       btn.type = "button";
       btn.className = "alpha-card";
       btn.innerHTML = `
-        <span class="alpha-letter">${item.letter}${item.letter.toLowerCase()}</span>
+        <span class="alpha-letter"><span class="alpha-upper">${item.letter}</span> <span class="alpha-lower">${item.letter.toLowerCase()}</span></span>
         <span class="alpha-emoji" aria-hidden="true">${item.emoji}</span>
         <span class="alpha-word">${item.word}</span>
       `;
