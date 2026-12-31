@@ -2,74 +2,137 @@
   "use strict";
 
   const CATEGORIES = [
-    { id: "all", name: "Mixed Fun", emoji: "🌈", color: "#ff6b6b" },
+    { id: "all", name: "All Words", emoji: "🌈", color: "#ff6b6b" },
     { id: "animals", name: "Animals", emoji: "🦁", color: "#ff9f1c" },
-    { id: "food", name: "Fruits & Food", emoji: "🍎", color: "#2ec4b6" },
-    { id: "nature", name: "Nature", emoji: "🌳", color: "#38b000" },
+    { id: "fruits", name: "Fruits", emoji: "🍎", color: "#ff6b6b" },
+    { id: "vegetables", name: "Vegetables", emoji: "🥕", color: "#38b000" },
+    { id: "colours", name: "Colours", emoji: "🎨", color: "#8338ec" },
+    { id: "household", name: "Household", emoji: "🏠", color: "#2ec4b6" },
     { id: "school", name: "School", emoji: "📚", color: "#3a86ff" },
-    { id: "home", name: "Everyday", emoji: "🏠", color: "#8338ec" },
+    { id: "nature", name: "Nature", emoji: "🌳", color: "#52b788" },
+    { id: "food", name: "Food", emoji: "🍕", color: "#ffbe0b" },
   ];
 
   const WORDS = [
-    // Animals
+    // Animals (13)
     { word: "CAT", emoji: "🐱", category: "animals", hint: "A furry pet that says meow." },
     { word: "DOG", emoji: "🐶", category: "animals", hint: "A friendly pet that loves to fetch." },
     { word: "DUCK", emoji: "🦆", category: "animals", hint: "A water bird that says quack." },
-    { word: "FROG", emoji: "🐸", category: "animals", hint: "A green hopper that lives near ponds." },
+    { word: "FROG", emoji: "🐸", category: "animals", hint: "A green hopper near ponds." },
     { word: "LION", emoji: "🦁", category: "animals", hint: "The big cat with a golden mane." },
     { word: "BEAR", emoji: "🐻", category: "animals", hint: "A big fuzzy animal that loves honey." },
-    { word: "ZEBRA", emoji: "🦓", category: "animals", hint: "An animal with black and white stripes." },
+    { word: "ZEBRA", emoji: "🦓", category: "animals", hint: "Has black and white stripes." },
     { word: "PANDA", emoji: "🐼", category: "animals", hint: "A cuddly bear that eats bamboo." },
     { word: "TIGER", emoji: "🐯", category: "animals", hint: "A striped orange big cat." },
-    { word: "WHALE", emoji: "🐳", category: "animals", hint: "The largest mammal in the ocean." },
+    { word: "WHALE", emoji: "🐳", category: "animals", hint: "Largest mammal in the ocean." },
+    { word: "HORSE", emoji: "🐴", category: "animals", hint: "Runs fast and loves hay." },
+    { word: "SHEEP", emoji: "🐑", category: "animals", hint: "Fluffy farm animal with wool." },
+    { word: "RABBIT", emoji: "🐰", category: "animals", hint: "Long ears and hops around." },
 
-    // Fruits & Food
-    { word: "CAKE", emoji: "🎂", category: "food", hint: "A sweet treat for birthdays." },
-    { word: "MILK", emoji: "🥛", category: "food", hint: "A white drink from cows." },
-    { word: "PEAR", emoji: "🍐", category: "food", hint: "A sweet green fruit shaped like a bell." },
-    { word: "APPLE", emoji: "🍎", category: "food", hint: "A crunchy red or green fruit." },
-    { word: "MANGO", emoji: "🥭", category: "food", hint: "A juicy tropical yellow fruit." },
-    { word: "PIZZA", emoji: "🍕", category: "food", hint: "A cheesy slice with yummy toppings." },
-    { word: "BREAD", emoji: "🍞", category: "food", hint: "You use slices of this for sandwiches." },
-    { word: "GRAPE", emoji: "🍇", category: "food", hint: "A small purple or green fruit in bunches." },
-    { word: "LEMON", emoji: "🍋", category: "food", hint: "A bright yellow sour fruit." },
-    { word: "BERRY", emoji: "🍓", category: "food", hint: "A tiny sweet fruit like a strawberry." },
+    // Fruits (13)
+    { word: "APPLE", emoji: "🍎", category: "fruits", hint: "A crunchy red or green fruit." },
+    { word: "MANGO", emoji: "🥭", category: "fruits", hint: "A juicy yellow tropical fruit." },
+    { word: "PEAR", emoji: "🍐", category: "fruits", hint: "Sweet green bell-shaped fruit." },
+    { word: "GRAPE", emoji: "🍇", category: "fruits", hint: "Small purple fruit in bunches." },
+    { word: "LEMON", emoji: "🍋", category: "fruits", hint: "A bright yellow sour fruit." },
+    { word: "BERRY", emoji: "🍓", category: "fruits", hint: "A tiny sweet fruit." },
+    { word: "MELON", emoji: "🍈", category: "fruits", hint: "A large juicy green fruit." },
+    { word: "PEACH", emoji: "🍑", category: "fruits", hint: "Soft fuzzy sweet orange fruit." },
+    { word: "PLUM", emoji: "🫐", category: "fruits", hint: "Small dark purple stone fruit." },
+    { word: "KIWI", emoji: "🥝", category: "fruits", hint: "Brown outside, green inside." },
+    { word: "BANANA", emoji: "🍌", category: "fruits", hint: "Long curved yellow fruit." },
+    { word: "ORANGE", emoji: "🍊", category: "fruits", hint: "Round citrus fruit full of juice." },
+    { word: "CHERRY", emoji: "🍒", category: "fruits", hint: "Small bright red twin fruit." },
 
-    // Nature
-    { word: "SUN", emoji: "☀️", category: "nature", hint: "Shines brightly in the daytime sky." },
+    // Vegetables (13)
+    { word: "PEA", emoji: "🫛", category: "vegetables", hint: "Tiny green balls inside a pod." },
+    { word: "CORN", emoji: "🌽", category: "vegetables", hint: "Yellow kernels on a cob." },
+    { word: "BEET", emoji: "🫜", category: "vegetables", hint: "Deep red round root vegetable." },
+    { word: "ONION", emoji: "🧅", category: "vegetables", hint: "Layers that can make you cry." },
+    { word: "BEAN", emoji: "🫘", category: "vegetables", hint: "Small healthy seed vegetable." },
+    { word: "CARROT", emoji: "🥕", category: "vegetables", hint: "Crunchy orange root rabbits love." },
+    { word: "POTATO", emoji: "🥔", category: "vegetables", hint: "Used to make yummy fries." },
+    { word: "TOMATO", emoji: "🍅", category: "vegetables", hint: "Red juicy veggie in salads." },
+    { word: "GARLIC", emoji: "🧄", category: "vegetables", hint: "Small white cloves for cooking." },
+    { word: "PEPPER", emoji: "🫑", category: "vegetables", hint: "Crunchy red, green, or yellow pod." },
+    { word: "CELERY", emoji: "🥬", category: "vegetables", hint: "Crisp long green stalks." },
+    { word: "SPINACH", emoji: "🥬", category: "vegetables", hint: "Leafy green super vegetable." },
+    { word: "PUMPKIN", emoji: "🎃", category: "vegetables", hint: "Big round orange gourd." },
+
+    // Colours (13)
+    { word: "RED", emoji: "🔴", category: "colours", hint: "Colour of ripe apples." },
+    { word: "BLUE", emoji: "🔵", category: "colours", hint: "Colour of a clear sky." },
+    { word: "GREEN", emoji: "🟢", category: "colours", hint: "Colour of grass and leaves." },
+    { word: "YELLOW", emoji: "🟡", category: "colours", hint: "Colour of the bright sun." },
+    { word: "ORANGE", emoji: "🟠", category: "colours", hint: "Mix of red and yellow." },
+    { word: "PURPLE", emoji: "🟣", category: "colours", hint: "Colour of sweet grapes." },
+    { word: "PINK", emoji: "🩷", category: "colours", hint: "Soft light shade of red." },
+    { word: "BLACK", emoji: "⚫", category: "colours", hint: "Colour of the night sky." },
+    { word: "WHITE", emoji: "⚪", category: "colours", hint: "Colour of fresh snow." },
+    { word: "BROWN", emoji: "🟤", category: "colours", hint: "Colour of tree trunks and chocolate." },
+    { word: "GREY", emoji: "🩶", category: "colours", hint: "Colour of rainy clouds." },
+    { word: "GOLD", emoji: "🥇", category: "colours", hint: "Shiny colour of a winner medal." },
+    { word: "SILVER", emoji: "🥈", category: "colours", hint: "Shiny metal colour like coins." },
+
+    // Household items (13)
+    { word: "CUP", emoji: "☕", category: "household", hint: "Holds water, juice, or milk." },
+    { word: "BED", emoji: "🛏️", category: "household", hint: "Where you sleep at night." },
+    { word: "LAMP", emoji: "💡", category: "household", hint: "Lights up a dark room." },
+    { word: "DOOR", emoji: "🚪", category: "household", hint: "You open this to enter a room." },
+    { word: "SOFA", emoji: "🛋️", category: "household", hint: "Soft long seat in the living room." },
+    { word: "CHAIR", emoji: "🪑", category: "household", hint: "You sit on this at the table." },
+    { word: "TABLE", emoji: "🪵", category: "household", hint: "Flat top for meals and games." },
+    { word: "CLOCK", emoji: "🕒", category: "household", hint: "Tells you what time it is." },
+    { word: "SPOON", emoji: "🥄", category: "household", hint: "Used for eating soup." },
+    { word: "PLATE", emoji: "🍽️", category: "household", hint: "Flat dish that holds food." },
+    { word: "TOWEL", emoji: "🧺", category: "household", hint: "Dries you after a bath." },
+    { word: "BRUSH", emoji: "🪥", category: "household", hint: "Helps keep teeth clean." },
+    { word: "PILLOW", emoji: "🛌", category: "household", hint: "Soft cushion for your head." },
+
+    // School supplies (13)
+    { word: "PEN", emoji: "🖊️", category: "school", hint: "You write with ink using this." },
+    { word: "BOOK", emoji: "📘", category: "school", hint: "Full of pages and stories." },
+    { word: "DESK", emoji: "🪑", category: "school", hint: "A table where you study." },
+    { word: "BAG", emoji: "🎒", category: "school", hint: "Carries your books to school." },
+    { word: "GLUE", emoji: "🧴", category: "school", hint: "Sticks paper pieces together." },
+    { word: "TAPE", emoji: "📼", category: "school", hint: "Clear sticky strip for crafts." },
+    { word: "RULER", emoji: "📏", category: "school", hint: "Helps draw straight lines." },
+    { word: "GLOBE", emoji: "🌍", category: "school", hint: "A round map of Earth." },
+    { word: "PAINT", emoji: "🎨", category: "school", hint: "Colourful liquid for art." },
+    { word: "PAPER", emoji: "📄", category: "school", hint: "Flat sheets for writing." },
+    { word: "CHALK", emoji: "🖍️", category: "school", hint: "Writes on a blackboard." },
+    { word: "PENCIL", emoji: "✏️", category: "school", hint: "You can erase what it writes." },
+    { word: "ERASER", emoji: "🧽", category: "school", hint: "Rubs away pencil mistakes." },
+
+    // Nature (13)
+    { word: "SUN", emoji: "☀️", category: "nature", hint: "Shines brightly in the daytime." },
     { word: "STAR", emoji: "⭐", category: "nature", hint: "Twinkles in the night sky." },
     { word: "MOON", emoji: "🌙", category: "nature", hint: "Glows softly at night." },
-    { word: "TREE", emoji: "🌳", category: "nature", hint: "Has a trunk, branches, and green leaves." },
-    { word: "RAIN", emoji: "🌧️", category: "nature", hint: "Water drops that fall from clouds." },
-    { word: "CLOUD", emoji: "☁️", category: "nature", hint: "Fluffy white shapes floating in the sky." },
-    { word: "PLANT", emoji: "🌱", category: "nature", hint: "Grows from a seed with water and sun." },
-    { word: "RIVER", emoji: "🏞️", category: "nature", hint: "Moving water that flows to the sea." },
-    { word: "STONE", emoji: "🪨", category: "nature", hint: "A smooth hard piece of rock." },
-    { word: "OCEAN", emoji: "🌊", category: "nature", hint: "A huge body of salty blue water." },
+    { word: "TREE", emoji: "🌳", category: "nature", hint: "Has a trunk and green leaves." },
+    { word: "RAIN", emoji: "🌧️", category: "nature", hint: "Water drops from clouds." },
+    { word: "WIND", emoji: "💨", category: "nature", hint: "Moving air you can feel." },
+    { word: "LEAF", emoji: "🍃", category: "nature", hint: "Flat green part of a plant." },
+    { word: "SNOW", emoji: "❄️", category: "nature", hint: "Soft cold white flakes." },
+    { word: "CLOUD", emoji: "☁️", category: "nature", hint: "Fluffy shapes in the sky." },
+    { word: "PLANT", emoji: "🌱", category: "nature", hint: "Grows from a tiny seed." },
+    { word: "RIVER", emoji: "🏞️", category: "nature", hint: "Moving water to the sea." },
+    { word: "STONE", emoji: "🪨", category: "nature", hint: "A hard smooth piece of rock." },
+    { word: "OCEAN", emoji: "🌊", category: "nature", hint: "Huge body of salty blue water." },
 
-    // School
-    { word: "PEN", emoji: "🖊️", category: "school", hint: "You write with ink using this." },
-    { word: "BOOK", emoji: "📘", category: "school", hint: "Full of pages and fun stories to read." },
-    { word: "DESK", emoji: "🪑", category: "school", hint: "A table where you sit and study." },
-    { word: "GLOBE", emoji: "🌍", category: "school", hint: "A round map of our planet Earth." },
-    { word: "RULER", emoji: "📏", category: "school", hint: "Helps you draw straight lines and measure." },
-    { word: "PAINT", emoji: "🎨", category: "school", hint: "Colorful liquid used with a brush." },
-    { word: "CLOCK", emoji: "🕒", category: "school", hint: "Tells you what time it is." },
-    { word: "PAPER", emoji: "📄", category: "school", hint: "Flat sheets for drawing and writing." },
-    { word: "MUSIC", emoji: "🎵", category: "school", hint: "Songs, melodies, and fun rhythms." },
-    { word: "MATH", emoji: "➕", category: "school", hint: "Learning with numbers and counting." },
-
-    // Everyday
-    { word: "HAT", emoji: "🎩", category: "home", hint: "You wear this on your head." },
-    { word: "CUP", emoji: "☕", category: "home", hint: "Holds water, juice, or cocoa." },
-    { word: "SHOE", emoji: "👟", category: "home", hint: "You wear a pair on your feet." },
-    { word: "LAMP", emoji: "💡", category: "home", hint: "Lights up a room when it gets dark." },
-    { word: "CHAIR", emoji: "🪑", category: "home", hint: "You sit on this at the table." },
-    { word: "HOUSE", emoji: "🏠", category: "home", hint: "A cozy place where people live." },
-    { word: "TRAIN", emoji: "🚂", category: "home", hint: "Rides along metal tracks." },
-    { word: "PLANE", emoji: "✈️", category: "home", hint: "Flies high through the clouds." },
-    { word: "ROBOT", emoji: "🤖", category: "home", hint: "A clever machine helper." },
-    { word: "SMILE", emoji: "😊", category: "home", hint: "What your face does when you are happy." },
+    // Food (13)
+    { word: "EGG", emoji: "🥚", category: "food", hint: "Round breakfast food from hens." },
+    { word: "RICE", emoji: "🍚", category: "food", hint: "Small white grains we cook." },
+    { word: "SOUP", emoji: "🥣", category: "food", hint: "Warm liquid meal in a bowl." },
+    { word: "CAKE", emoji: "🎂", category: "food", hint: "Sweet treat for birthdays." },
+    { word: "MILK", emoji: "🥛", category: "food", hint: "Healthy white drink." },
+    { word: "PIZZA", emoji: "🍕", category: "food", hint: "Cheesy slice with toppings." },
+    { word: "BREAD", emoji: "🍞", category: "food", hint: "Used for making sandwiches." },
+    { word: "PASTA", emoji: "🍝", category: "food", hint: "Yummy noodles with sauce." },
+    { word: "SALAD", emoji: "🥗", category: "food", hint: "Fresh bowl of mixed veggies." },
+    { word: "HONEY", emoji: "🍯", category: "food", hint: "Sweet golden syrup from bees." },
+    { word: "JUICE", emoji: "🧃", category: "food", hint: "Sweet drink pressed from fruit." },
+    { word: "CHEESE", emoji: "🧀", category: "food", hint: "Tasty yellow dairy food." },
+    { word: "COOKIE", emoji: "🍪", category: "food", hint: "Small sweet baked biscuit." },
   ];
 
   const STICKERS = [
@@ -855,7 +918,15 @@
   function renderLearnGrid() {
     const grid = $("learn-grid");
     if (!grid) return;
-    const list = learnCategory === "all" ? WORDS : WORDS.filter((w) => w.category === learnCategory);
+    const query = ($("learn-search")?.value || "").trim().toLowerCase();
+    const list = WORDS.filter((w) => {
+      const catOk = learnCategory === "all" || w.category === learnCategory;
+      const searchOk = !query || w.word.toLowerCase().includes(query) || w.hint.toLowerCase().includes(query);
+      return catOk && searchOk;
+    });
+    if ($("library-count")) {
+      $("library-count").textContent = `${list.length} word${list.length === 1 ? "" : "s"}`;
+    }
     grid.innerHTML = "";
     for (const item of list) {
       const card = document.createElement("button");
@@ -874,6 +945,8 @@
       grid.appendChild(card);
     }
   }
+
+  $("learn-search")?.addEventListener("input", renderLearnGrid);
 
   // Missing Middle Letters Practice
   const MIDDLE_LETTER_WORDS = [
