@@ -1776,6 +1776,85 @@ html, body {
   color: var(--text-muted);
 }
 
+/* Word Details Page */
+.wd-card {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.wd-emoji {
+  margin: 0 auto 12px;
+}
+
+.wd-word {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--sky-dark);
+}
+
+.wd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.wd-box {
+  background: var(--surface-soft);
+  border: 2px solid #dbe5f4;
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.wd-box-mint {
+  background: #e3faf6;
+  border-color: var(--mint);
+}
+
+.wd-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.wd-pattern {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--text);
+}
+
+.wd-missing {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--mint-dark);
+}
+
+.wd-info {
+  background: #f9fbff;
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  text-align: left;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wd-row p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.45;
+}
+
 .app-footer {
   margin-top: auto;
   padding-top: 24px;

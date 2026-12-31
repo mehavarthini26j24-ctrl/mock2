@@ -401,9 +401,21 @@
   // Start a round
   function startRound() {
     sfx.tap();
-    const pool = state.category === "all"
+    const basePool = state.category === "all"
       ? WORDS
       : WORDS.filter((w) => w.category === state.category);
+
+    // Filter words by difficulty level length rules
+    let pool = basePool.filter((w) => {
+      const len = w.word.length;
+      if (state.difficulty === "easy") return len >= 3 && len <= 4;
+      if (state.difficulty === "medium") return len >= 4 && len <= 6;
+      return len >= 5; // advanced: longer words + multiple missing letters
+    });
+
+    // Fallback to basePool if a small category doesn't have enough words of that length
+    if (pool.length < 3) pool = basePool;
+
     const count = Math.min(state.roundCount, pool.length);
 
     state.deck = shuffle(pool).slice(0, count);
@@ -893,6 +905,57 @@
     }
   }
 
+  // Word Details page
+  let activeDetailWord = null;
+
+  function openWordDetails(item) {
+    activeDetailWord = item;
+    const cat = CATEGORIES.find((c) => c.id === item.category);
+    const mid = Math.floor(item.word.length / 2);
+    const missingChar = item.word[mid];
+    const pattern = item.word
+      .split("")
+      .map((ch, idx) => (idx === mid ? "_" : ch))
+      .join(" ");
+
+    $("wd-category-pill").textContent = cat ? `${cat.emoji} ${cat.name}` : "Word";
+    $("wd-emoji").textContent = item.emoji;
+    $("wd-word").textContent = item.word;
+    $("wd-pattern").textContent = pattern;
+    $("wd-missing").textContent = missingChar;
+    $("wd-meaning").textContent = item.hint;
+    $("wd-sentence").innerHTML = `Look! This is a <strong>${item.word.toLowerCase()}</strong>. Can you spell it?`;
+    sfx.tap();
+    showScreen("word-detail");
+  }
+
+  $("wd-back-btn")?.addEventListener("click", () => {
+    sfx.tap();
+    renderAlphabetGrid();
+    renderLearnFilters();
+    renderLearnGrid();
+    showScreen("learn");
+  });
+
+  $("wd-speak-btn")?.addEventListener("click", () => {
+    if (activeDetailWord) speakWord(activeDetailWord.word);
+  });
+
+  $("wd-practice-btn")?.addEventListener("click", () => {
+    if (!activeDetailWord) return;
+    sfx.tap();
+    state.difficulty = "easy";
+    state.deck = [activeDetailWord];
+    state.index = 0;
+    state.score = 0;
+    state.roundStreak = 0;
+    state.roundBestStreak = 0;
+    state.roundStars = 0;
+    state.results = [];
+    showScreen("game");
+    loadWord();
+  });
+
   // Learn Screen
   let learnCategory = "all";
 
@@ -939,8 +1002,7 @@
         <span class="learn-speak">🔈 Tap to hear</span>
       `;
       card.addEventListener("click", () => {
-        sfx.tap();
-        speakWord(item.word);
+        openWordDetails(item);
       });
       grid.appendChild(card);
     }
@@ -1432,8 +1494,7 @@
             sub: w.hint,
             tag: "Word",
             action: () => {
-              sfx.tap();
-              speakWord(w.word);
+              openWordDetails(w);
             },
           });
         }

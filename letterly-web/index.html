@@ -255,17 +255,17 @@
               <button class="seg-btn active" type="button" data-difficulty="easy" aria-checked="true">
                 <span class="seg-emoji">🌱</span>
                 <span>Easy</span>
-                <small>1 letter</small>
+                <small>3–4 letters</small>
               </button>
               <button class="seg-btn" type="button" data-difficulty="medium" aria-checked="false">
                 <span class="seg-emoji">🌻</span>
                 <span>Medium</span>
-                <small>2 letters</small>
+                <small>4–6 letters</small>
               </button>
               <button class="seg-btn" type="button" data-difficulty="hard" aria-checked="false">
                 <span class="seg-emoji">🚀</span>
-                <span>Hard</span>
-                <small>3 letters</small>
+                <span>Advanced</span>
+                <small>Longer + multi</small>
               </button>
             </div>
           </div>
@@ -376,6 +376,48 @@
 
       <section id="learn-grid" class="learn-grid" aria-label="Word flashcards">
         <!-- Populated by app.js -->
+      </section>
+    </main>
+
+    <!-- WORD DETAILS PAGE -->
+    <main id="screen-word-detail" class="screen">
+      <div class="game-top">
+        <button id="wd-back-btn" class="btn btn-ghost" type="button">← Back</button>
+        <div id="wd-category-pill" class="topic-pill">Animals</div>
+      </div>
+
+      <section class="game-card wd-card">
+        <div id="wd-emoji" class="emoji-frame wd-emoji" aria-hidden="true">🐱</div>
+        <h1 id="wd-word" class="wd-word">CAT</h1>
+        <button id="wd-speak-btn" class="btn btn-sky btn-sm" type="button">
+          <span aria-hidden="true">🔈</span> Hear Pronunciation
+        </button>
+
+        <div class="wd-grid">
+          <div class="wd-box">
+            <span class="wd-label">Missing-Letter Version</span>
+            <strong id="wd-pattern" class="wd-pattern">C _ T</strong>
+          </div>
+          <div class="wd-box wd-box-mint">
+            <span class="wd-label">Correct Missing Letter</span>
+            <strong id="wd-missing" class="wd-missing">A</strong>
+          </div>
+        </div>
+
+        <div class="wd-info">
+          <div class="wd-row">
+            <span class="wd-label">Meaning</span>
+            <p id="wd-meaning">A furry pet that says meow.</p>
+          </div>
+          <div class="wd-row">
+            <span class="wd-label">Example Sentence</span>
+            <p id="wd-sentence">I see a friendly <strong>cat</strong> today!</p>
+          </div>
+        </div>
+
+        <div class="game-actions">
+          <button id="wd-practice-btn" class="btn btn-primary" type="button">Practice This Word →</button>
+        </div>
       </section>
     </main>
 
