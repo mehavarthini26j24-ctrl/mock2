@@ -1368,6 +1368,112 @@
     }
   });
 
+  // Global instant search (words, examples, topics)
+  const EXAMPLE_SEARCH_ITEMS = [
+    { label: "C_T → CAT", sub: "Missing middle letter example", emoji: "🐱", type: "Example", action: () => $("practice-middle-btn")?.click() },
+    { label: "D_G → DOG", sub: "Missing middle letter example", emoji: "🐶", type: "Example", action: () => $("practice-middle-btn")?.click() },
+    { label: "P_N → PEN", sub: "Missing middle letter example", emoji: "🖊️", type: "Example", action: () => $("practice-middle-btn")?.click() },
+    { label: "H_T → HOT", sub: "Missing middle letter example", emoji: "🔥", type: "Example", action: () => $("practice-middle-btn")?.click() },
+    { label: "S_N → SUN", sub: "Missing middle letter example", emoji: "☀️", type: "Example", action: () => $("practice-middle-btn")?.click() },
+  ];
+
+  const gsInput = $("global-search");
+  const gsResults = $("global-search-results");
+
+  if (gsInput && gsResults) {
+    gsInput.addEventListener("input", () => {
+      const q = gsInput.value.trim().toLowerCase();
+      if (!q) {
+        gsResults.hidden = true;
+        gsResults.innerHTML = "";
+        return;
+      }
+
+      const matches = [];
+
+      // Topics
+      CATEGORIES.forEach((c) => {
+        if (c.name.toLowerCase().includes(q) || c.id.includes(q)) {
+          matches.push({
+            emoji: c.emoji,
+            main: c.name,
+            sub: "Learning topic",
+            tag: "Topic",
+            action: () => {
+              learnCategory = c.id;
+              renderAlphabetGrid();
+              renderLearnFilters();
+              renderLearnGrid();
+              showScreen("learn");
+            },
+          });
+        }
+      });
+
+      // Missing-letter examples
+      EXAMPLE_SEARCH_ITEMS.forEach((ex) => {
+        if (ex.label.toLowerCase().includes(q) || ex.sub.toLowerCase().includes(q)) {
+          matches.push({
+            emoji: ex.emoji,
+            main: ex.label,
+            sub: ex.sub,
+            tag: ex.type,
+            action: ex.action,
+          });
+        }
+      });
+
+      // Words
+      WORDS.forEach((w) => {
+        if (w.word.toLowerCase().includes(q) || w.hint.toLowerCase().includes(q)) {
+          matches.push({
+            emoji: w.emoji,
+            main: w.word,
+            sub: w.hint,
+            tag: "Word",
+            action: () => {
+              sfx.tap();
+              speakWord(w.word);
+            },
+          });
+        }
+      });
+
+      gsResults.hidden = false;
+      if (matches.length === 0) {
+        gsResults.innerHTML = `<div class="gs-empty">No matches found for "${q}". Try "cat", "animals", or "C_T".</div>`;
+        return;
+      }
+
+      gsResults.innerHTML = "";
+      matches.slice(0, 10).forEach((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gs-item";
+        btn.innerHTML = `
+          <span class="gs-emoji" aria-hidden="true">${m.emoji}</span>
+          <span>
+            <span class="gs-main">${m.main}</span><br />
+            <span class="gs-sub">${m.sub}</span>
+          </span>
+          <span class="gs-tag">${m.tag}</span>
+        `;
+        btn.addEventListener("click", () => {
+          gsResults.hidden = true;
+          gsInput.value = "";
+          m.action();
+        });
+        gsResults.appendChild(btn);
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!gsResults.contains(e.target) && e.target !== gsInput) {
+        gsResults.hidden = true;
+      }
+    });
+  }
+
   // Init
   updateStudentUI();
   renderCategories();
