@@ -1068,12 +1068,30 @@
     });
   });
 
-  // Daily Learning Challenge
+  // Daily Word Challenge (5 deterministic new words each day)
+  function getDailyWords() {
+    const today = new Date();
+    const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+    const picked = [];
+    for (let i = 0; i < 5; i++) {
+      const idx = (seed + i * 17) % WORDS.length;
+      picked.push(WORDS[idx]);
+    }
+    return picked;
+  }
+
   $("daily-start-btn")?.addEventListener("click", () => {
-    state.category = "animals";
+    sfx.tap();
     state.difficulty = "easy";
-    state.roundCount = 5;
-    startRound();
+    state.deck = getDailyWords();
+    state.index = 0;
+    state.score = 0;
+    state.roundStreak = 0;
+    state.roundBestStreak = 0;
+    state.roundStars = 0;
+    state.results = [];
+    showScreen("game");
+    loadWord();
   });
 
   // Picture-based missing-letter questions for children
