@@ -1,11 +1,11 @@
 :root {
-  --bg-top: #e8f5ff;
-  --bg-mid: #fff9eb;
-  --bg-bot: #f0fff6;
+  --bg-top: #cfe9ff;
+  --bg-mid: #fff6d6;
+  --bg-bot: #d8f8ee;
   --surface: #ffffff;
-  --surface-soft: #f4f8ff;
-  --text: #1f2a44;
-  --text-muted: #5a6a85;
+  --surface-soft: #f0f7ff;
+  --text: #1c2841;
+  --text-muted: #50607a;
 
   --coral: #ff6b6b;
   --coral-dark: #d94848;
@@ -300,11 +300,22 @@ html, body {
 .seg-emoji { font-size: 1.35rem; }
 
 .seg-btn.active {
-  background: #fff7db;
+  background: linear-gradient(180deg, #fff5c2 0%, #ffe89e 100%);
   border-color: var(--sunny);
-  box-shadow: 0 4px 0 #f0c030;
+  box-shadow: 0 5px 0 #e6aa00;
   transform: translateY(-2px);
 }
+
+.cat-card:hover,
+.feature-card:hover,
+.btn:hover {
+  filter: brightness(1.03);
+}
+
+.fc-coral { background: linear-gradient(180deg, #ffecec 0%, #ffd9d9 100%); border: 2px solid #ffc2c2; }
+.fc-sky { background: linear-gradient(180deg, #eaf3ff 0%, #d4e8ff 100%); border: 2px solid #b5d4ff; }
+.fc-mint { background: linear-gradient(180deg, #e2fbf7 0%, #c6f5ee 100%); border: 2px solid #9debe0; }
+.fc-sunny { background: linear-gradient(180deg, #fff6d6 0%, #ffeaad 100%); border: 2px solid #ffd970; }
 
 /* Categories */
 .categories-section {
