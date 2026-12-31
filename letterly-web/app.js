@@ -818,6 +818,38 @@
     }
   }
 
+  // Missing Middle Letters Practice
+  const MIDDLE_LETTER_WORDS = [
+    { word: "CAT", emoji: "🐱", category: "animals", hint: "A furry pet that says meow." },
+    { word: "DOG", emoji: "🐶", category: "animals", hint: "A friendly pet that loves to fetch." },
+    { word: "PEN", emoji: "🖊️", category: "school", hint: "You write with ink using this." },
+    { word: "HOT", emoji: "🔥", category: "nature", hint: "Warm like the summer sun." },
+    { word: "SUN", emoji: "☀️", category: "nature", hint: "Shines brightly in the daytime sky." },
+  ];
+
+  $("practice-middle-btn")?.addEventListener("click", () => {
+    sfx.tap();
+    state.difficulty = "easy";
+    state.deck = shuffle(MIDDLE_LETTER_WORDS);
+    state.index = 0;
+    state.score = 0;
+    state.roundStreak = 0;
+    state.roundBestStreak = 0;
+    state.roundStars = 0;
+    state.results = [];
+    showScreen("game");
+    loadWord();
+    // Force the middle letter (index 1) to be the blank for this lesson
+    if (state.current && state.current.word.length === 3) {
+      state.blankIndices = [1];
+      state.filled = {};
+      state.selectedSlot = 1;
+      state.tiles = buildLetterBank(state.current.word, [1], "easy");
+      renderSlots();
+      renderTiles();
+    }
+  });
+
   // Navigation bar
   document.querySelectorAll("[data-nav]").forEach((btn) => {
     btn.addEventListener("click", () => {
