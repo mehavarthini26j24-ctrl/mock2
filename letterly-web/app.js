@@ -407,6 +407,34 @@
 
       if (isBlank) {
         el.setAttribute("aria-label", `Missing letter position ${i + 1}`);
+        el.addEventListener("dragover", (e) => {
+          if (state.checked) return;
+          e.preventDefault();
+          el.classList.add("drag-over");
+        });
+        el.addEventListener("dragleave", () => {
+          el.classList.remove("drag-over");
+        });
+        el.addEventListener("drop", (e) => {
+          e.preventDefault();
+          el.classList.remove("drag-over");
+          if (state.checked) return;
+          const tileId = e.dataTransfer.getData("text/plain");
+          const tile = state.tiles.find((t) => t.id === tileId && !t.used);
+          if (!tile) return;
+          // If this slot already had a tile, release it back to the bank
+          if (state.filled[i] && state.filled[i].tileId) {
+            const prev = state.tiles.find((t) => t.id === state.filled[i].tileId);
+            if (prev) prev.used = false;
+          }
+          tile.used = true;
+          state.filled[i] = { letter: tile.letter, tileId: tile.id };
+          state.selectedSlot = nextEmptySlot();
+          sfx.tap();
+          hideFeedback();
+          renderSlots();
+          renderTiles();
+        });
         el.addEventListener("click", () => {
           if (state.checked) return;
           if (state.filled[i]) {
@@ -435,6 +463,12 @@
       btn.className = `letter-tile${tile.used ? " used" : ""}`;
       btn.textContent = tile.letter;
       btn.disabled = tile.used || state.checked;
+      btn.draggable = !btn.disabled;
+      btn.addEventListener("dragstart", (e) => {
+        if (btn.disabled) return;
+        e.dataTransfer.setData("text/plain", tile.id);
+        e.dataTransfer.effectAllowed = "move";
+      });
       btn.addEventListener("click", () => placeLetterFromTile(tile));
       bank.appendChild(btn);
     }

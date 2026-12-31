@@ -848,6 +848,21 @@ html, body {
   box-shadow: 0 6px 14px rgba(255, 107, 107, 0.25);
 }
 
+.slot.blank.drag-over {
+  border-style: solid;
+  border-color: var(--mint);
+  background: #e3faf6;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(46, 196, 182, 0.25);
+}
+
+.letter-tile[draggable="true"] {
+  cursor: grab;
+}
+.letter-tile[draggable="true"]:active {
+  cursor: grabbing;
+}
+
 .slot.blank.filled {
   border-style: solid;
   border-color: var(--sky);
