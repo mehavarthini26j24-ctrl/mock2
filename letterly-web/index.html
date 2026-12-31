@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letterly – Missing Letters</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="bg-shapes" aria-hidden="true">
+    <span class="shape shape-1">A</span>
+    <span class="shape shape-2">B</span>
+    <span class="shape shape-3">★</span>
+    <span class="shape shape-4">E</span>
+    <span class="shape shape-5">●</span>
+    <span class="shape shape-6">S</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <button id="brand-btn" class="brand" type="button" aria-label="Go to Letterly home">
+        <span class="brand-logo" aria-hidden="true">L</span>
+        <span class="brand-text">
+          <span class="brand-name">Letterly</span>
+          <span class="brand-sub">Missing Letters</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button id="stats-btn" class="pill pill-stars" type="button" title="View stickers and progress">
+          <span aria-hidden="true">⭐</span>
+          <span id="total-stars">0</span>
+        </button>
+        <div class="pill pill-streak" title="Current streak">
+          <span aria-hidden="true">🔥</span>
+          <span id="current-streak">0</span>
+        </div>
+        <button id="sound-btn" class="icon-btn" type="button" aria-label="Toggle sound effects" aria-pressed="true" title="Sound On">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <main id="screen-home" class="screen active">
+      <section class="hero-card">
+        <div class="hero-badge">Fun Spelling Practice</div>
+        <h1>Find the <span class="highlight">Missing Letters</span>!</h1>
+        <p class="hero-copy">
+          Look at the picture, listen to the word, and tap or type the letters to complete it.
+          Earn stars, keep your streak going, and collect playful stickers!
+        </p>
+
+        <div class="setup-grid">
+          <!-- Difficulty -->
+          <div class="setup-group">
+            <h2 class="setup-label">1. Choose Level</h2>
+            <div class="segmented" role="radiogroup" aria-label="Difficulty level">
+              <button class="seg-btn active" type="button" data-difficulty="easy" aria-checked="true">
+                <span class="seg-emoji">🌱</span>
+                <span>Easy</span>
+                <small>1 letter</small>
+              </button>
+              <button class="seg-btn" type="button" data-difficulty="medium" aria-checked="false">
+                <span class="seg-emoji">🌻</span>
+                <span>Medium</span>
+                <small>2 letters</small>
+              </button>
+              <button class="seg-btn" type="button" data-difficulty="hard" aria-checked="false">
+                <span class="seg-emoji">🚀</span>
+                <span>Hard</span>
+                <small>3 letters</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Round Length -->
+          <div class="setup-group">
+            <h2 class="setup-label">2. Round Size</h2>
+            <div class="segmented" role="radiogroup" aria-label="Number of words per round">
+              <button class="seg-btn" type="button" data-count="5" aria-checked="false">
+                <span class="seg-emoji">⚡</span>
+                <span>Quick</span>
+                <small>5 words</small>
+              </button>
+              <button class="seg-btn active" type="button" data-count="8" aria-checked="true">
+                <span class="seg-emoji">🎯</span>
+                <span>Classic</span>
+                <small>8 words</small>
+              </button>
+              <button class="seg-btn" type="button" data-count="12" aria-checked="false">
+                <span class="seg-emoji">🏆</span>
+                <span>Challenge</span>
+                <small>12 words</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories-section">
+        <div class="section-head">
+          <h2>3. Pick a Topic</h2>
+          <button id="stickers-open-btn" class="link-btn" type="button">View My Stickers →</button>
+        </div>
+
+        <div id="category-grid" class="category-grid">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <div class="start-bar">
+        <button id="start-btn" class="btn btn-primary btn-xl" type="button">
+          Start Playing <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- GAME SCREEN -->
+    <main id="screen-game" class="screen" aria-live="polite">
+      <div class="game-top">
+        <button id="back-home-btn" class="btn btn-ghost" type="button">
+          ← Topics
+        </button>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="round-counter">Word 1 of 8</span>
+            <span id="round-score">0 pts</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="category-pill" class="topic-pill">Animals</div>
+      </div>
+
+      <section class="game-card">
+        <div class="clue-area">
+          <div id="word-emoji" class="emoji-frame" aria-hidden="true">🐶</div>
+          <div class="clue-content">
+            <p id="word-hint" class="word-hint">A friendly pet that barks and wags its tail.</p>
+            <div class="clue-buttons">
+              <button id="speak-btn" class="btn btn-sky btn-sm" type="button">
+                <span aria-hidden="true">🔈</span> Hear Word
+              </button>
+              <button id="hint-btn" class="btn btn-sunny btn-sm" type="button">
+                <span aria-hidden="true">💡</span> Reveal Hint
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="word-slots" class="word-slots" aria-label="Word with missing letters">
+          <!-- Populated by app.js -->
+        </div>
+
+        <p id="helper-text" class="helper-text">Tap a letter below or type on your keyboard!</p>
+
+        <div id="letter-bank" class="letter-bank" aria-label="Available letter choices">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div id="feedback-banner" class="feedback-banner" hidden>
+          <span id="feedback-icon" class="feedback-icon">🎉</span>
+          <span id="feedback-text">Awesome job!</span>
+        </div>
+
+        <div class="game-actions">
+          <button id="clear-btn" class="btn btn-soft" type="button">Clear</button>
+          <button id="skip-btn" class="btn btn-soft" type="button">Skip</button>
+          <button id="check-btn" class="btn btn-mint" type="button">Check Word ✓</button>
+          <button id="next-btn" class="btn btn-primary" type="button" hidden>Next Word →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- RESULTS SCREEN -->
+    <main id="screen-results" class="screen">
+      <section class="results-card">
+        <div class="results-trophy" aria-hidden="true">🏆</div>
+        <h1 id="results-title">Super Speller!</h1>
+        <p id="results-subtitle" class="hero-copy">You completed the round with shining stars.</p>
+
+        <div class="results-stats">
+          <div class="stat-box box-coral">
+            <span class="stat-value" id="res-score">0</span>
+            <span class="stat-label">Correct</span>
+          </div>
+          <div class="stat-box box-sky">
+            <span class="stat-value" id="res-accuracy">0%</span>
+            <span class="stat-label">Accuracy</span>
+          </div>
+          <div class="stat-box box-sunny">
+            <span class="stat-value" id="res-stars">+0</span>
+            <span class="stat-label">Stars Earned</span>
+          </div>
+          <div class="stat-box box-mint">
+            <span class="stat-value" id="res-streak">0</span>
+            <span class="stat-label">Best Streak</span>
+          </div>
+        </div>
+
+        <div id="new-badges" class="new-badges" hidden>
+          <h3>🎉 New Sticker Unlocked!</h3>
+          <div id="new-badges-list" class="badge-row"></div>
+        </div>
+
+        <div class="review-box">
+          <h3>Words in This Round</h3>
+          <div id="review-list" class="review-list"></div>
+        </div>
+
+        <div class="results-actions">
+          <button id="play-again-btn" class="btn btn-primary btn-lg" type="button">Play Again</button>
+          <button id="choose-topic-btn" class="btn btn-soft btn-lg" type="button">Choose Another Topic</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- STICKERS & PROGRESS MODAL -->
+    <div id="stats-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modal-title">⭐ My Learning Progress</h2>
+          <button id="close-modal-btn" class="icon-btn" type="button" aria-label="Close progress window">✕</button>
+        </div>
+
+        <div class="modal-summary">
+          <div class="mini-stat">
+            <strong id="m-solved">0</strong>
+            <span>Words Solved</span>
+          </div>
+          <div class="mini-stat">
+            <strong id="m-stars">0</strong>
+            <span>Total Stars</span>
+          </div>
+          <div class="mini-stat">
+            <strong id="m-best">0</strong>
+            <span>Best Streak</span>
+          </div>
+        </div>
+
+        <h3 class="modal-sub">Sticker Collection</h3>
+        <div id="sticker-grid" class="sticker-grid"></div>
+
+        <div class="modal-footer">
+          <button id="reset-progress-btn" class="link-btn danger-link" type="button">Reset Progress</button>
+          <button id="done-modal-btn" class="btn btn-primary" type="button">Keep Playing</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <p>Letterly – Missing Letters • Made for curious minds &amp; joyful learning</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
